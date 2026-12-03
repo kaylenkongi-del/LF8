@@ -1,0 +1,5 @@
+print ("Wilkommen bei BrainBuster")
+Player = input("Name vom Spieler:")
+print ("Wilkommen" ,Player)
+
+

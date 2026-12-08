@@ -1,0 +1,14 @@
+print ("Wilkommen bei BrainBuster")
+Player_1 = input("Name vom Spieler_1:")
+Player_2 = input("Name von Spieler_2:")
+print ("Wilkommen" ,Player_1, "und" ,Player_2) # das und als string damit und da steht
+print ("Spiel Startet in: ")
+
+import time  # Modul für Zeitfunktionen
+countdown_start = 3  # zeit Startet bei 3 
+
+for sekunde in range(countdown_start, 0, -1): #for=startet Schleife|Sekunde= Variable die jedem den durchlauf einen neuen wert bekommt|Range = erstellt Zahlen Reihenfolge|countdown_start | 0 = endgrenze| -1= Zählt runter|
+    print(sekunde)       # Aktuelle Sekunde ausgeben
+    time.sleep(1)        # 1 Sekunde warten
+
+print("Es geht los!")    #er sagt ist fertig

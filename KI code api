@@ -1,0 +1,22 @@
+import html
+import random
+import requests
+
+url = "https://opentdb.com/api.php?amount=10"
+daten = requests.get(url).json()
+
+for index, eintrag in enumerate(daten["results"], start=1):
+    kategorie = html.unescape(eintrag["category"])
+    frage = html.unescape(eintrag["question"])
+    richtig = html.unescape(eintrag["correct_answer"])
+    falsch = [html.unescape(a) for a in eintrag["incorrect_answers"]]
+
+    # Alle Antworten mischen, damit die richtige nicht immer an derselben Stelle steht
+    antworten = falsch + [richtig]
+    random.shuffle(antworten)
+
+    print(f"\nFrage {index} ({kategorie}):")
+    print(frage)
+    for nr, option in enumerate(antworten, start=1):
+        print(f"  {nr}. {option}")
+    print(f"-> Richtige Antwort: {richtig}")

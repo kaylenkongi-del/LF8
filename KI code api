@@ -20,3 +20,18 @@ for index, eintrag in enumerate(daten["results"], start=1):
     for nr, option in enumerate(antworten, start=1):
         print(f"  {nr}. {option}")
     print(f"-> Richtige Antwort: {richtig}")
+
+
+
+
+import requests
+import random
+import html
+
+url = "https://opentdb.com/api.php?amount=10"
+response = requests.get (url)
+
+#for index, eintrag in enumerate(response):
+    #kategorie = html.unescape(eintrag["category"])
+
+print(response.text)

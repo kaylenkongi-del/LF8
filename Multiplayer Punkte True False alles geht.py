@@ -1,7 +1,7 @@
 print ("Wilkommen bei BrainBuster")
 Player_1 = input("Name vom Spieler 1:")
 Player_2 = input("Name von Spieler 2:")
-print ("Wilkommen" ,Player_1, "und" ,Player_2) # das und als string damit und da steht
+print ("Wilkommen" ,Player_1, "und" ,Player_2) 
 print ("Spiel Startet in: ")
 
 import time  # Modul für Zeitfunktionen
@@ -12,17 +12,17 @@ for sekunde in range(countdown_start, 0, -1): #Sekunde= Variable die sich änder
     time.sleep(1)        # 1 Sekunde warten
 
 import requests # importiert Requests zum Kommunizieren mit API etc zeile 18-20
-import random # importiert random bibliothek um sacehen zu mischen
-import html #
+import random # importiert random bibliothek um sachen zu mischen
+import html # # Wandelt HTML-Sonderzeichen in normalen Text um.
 
 url = "https://opentdb.com/api.php?amount=10&type=boolean" #API Zugang
 response = requests.get (url) #anfrage auf API
-daten = response.json() # aus daten json machen
+daten = response.json() # aus json daten Python Daten machen
 
-punkte_Player_1 = 0
-punkte_Player_2 = 0
+punkte_Player_1 = 0   # Anfangs Punkte 2 des Spieler 1
+punkte_Player_2 = 0   # Anfangs punkte des spieler 2
 
-if daten["response_code"] == 0: # wenn antwortcode 0 ist
+if daten["response_code"] == 0: #Überprüft, ob die API erfolgreich geantwortet hat.
     quiz = daten["results"] # qzuiz ergebniss
 
     for frage in quiz: # gehe jede frage im quiz durch 
@@ -41,18 +41,19 @@ if daten["response_code"] == 0: # wenn antwortcode 0 ist
         if antwort_Player_1.lower() == richtig.lower(): # lower für egal ob man True/true/false/False Schreibt
             punkte_Player_1 += 1 # wenn richtig +1 Punkt
 
-        if antwort_Player_2.lower() == richtig.lower():
+        if antwort_Player_2.lower() == richtig.lower(): # lower macht das er die antowrt automatisch klein schreibt
             punkte_Player_2 += 1
-        # ALles inderhalb der for schleife so das es nach jedem Durchlauf angezeigt wird
+        
         print("Punktestand nach dieser Frage:") # spuckt den text aus 
         print(Player_1, ":", punkte_Player_1, "Punkte") # Spuckt die Punkte aus von spielr 1
         print(Player_2, ":", punkte_Player_2, "Punkte") # Spuckt die Punkte aus von spieler 2
         print("-------------------------") # macht Striche um Fragen von einander zu Trennen
+        # ALles inderhalb der for schleife so das es nach jedem Durchlauf angezeigt wird
 
 else: # sonst schleife
     print(response.text) # Für Fehler meldungen falls was falsch läuft bei API
 
 
-print ("SPIEL ENDE ")
+print ("SPIEL ENDE ") # wenn alle Fragen durch sind sagt der Spiel ende
 
 
